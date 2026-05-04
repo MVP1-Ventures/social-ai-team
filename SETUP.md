@@ -117,7 +117,28 @@ That's it. Playwright is maintained by Microsoft and installs automatically.
 
 **How to install:**
 
-Nano Banana is a custom MCP. Find the installation instructions at the link shared alongside this repo. You'll need an API key from the Nano Banana service.
+You can install Nano Banana either as a Claude Code **plugin** (recommended — bundles the slash commands and the MCP together) or as a standalone MCP server.
+
+**Option A — Plugin (recommended)**
+
+In Claude Code, run:
+```
+/plugin marketplace add https://github.com/jawhnycooke/claude-code-nano-banana
+```
+
+Then install the plugin from the marketplace:
+```
+/plugin install nano-banana
+```
+
+**Option B — MCP only**
+
+From a terminal:
+```bash
+claude mcp add nano-banana -- npx nano-banana-mcp
+```
+
+Either method requires a Google AI Studio API key (Nano Banana uses Google's Gemini image model). Set it as the `GEMINI_API_KEY` environment variable, or add it when prompted during install.
 
 ---
 

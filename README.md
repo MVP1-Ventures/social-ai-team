@@ -164,6 +164,23 @@ Some skills use MCP tools for enhanced functionality. Skills work in **baseline 
 
 Playwright and Nano Banana are the two you need for the core workflow. Blotato is optional — all content creation skills work without it. You only need Blotato if you want to schedule posts directly from Claude Code. Firecrawl, SerpApi, and Tasty Content are optional enhancements.
 
+### Quick install — Nano Banana
+
+The `/social-creative-designer` skill calls Nano Banana for image generation. Install it as a Claude Code plugin (recommended):
+
+```
+/plugin marketplace add https://github.com/jawhnycooke/claude-code-nano-banana
+/plugin install nano-banana
+```
+
+Or as a standalone MCP server:
+
+```bash
+claude mcp add nano-banana -- npx nano-banana-mcp
+```
+
+Set `GEMINI_API_KEY` (Google AI Studio) in your environment. Full details in [SETUP.md](SETUP.md#mcp-2-nano-banana--ai-image-generation).
+
 ### Stop-Motion Reels (optional)
 The `/social-creative-designer` Stop-Motion mode exports frames as an MP4 via Python. Requires:
 ```bash
