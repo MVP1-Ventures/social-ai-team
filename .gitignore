@@ -9,8 +9,12 @@ assets/
 # Environment and secrets
 .env
 .env.*
+!.env.example
 *.key
 *.pem
+
+# Local MCP overrides — may contain tokens
+.mcp.local.json
 
 # OS files
 .DS_Store

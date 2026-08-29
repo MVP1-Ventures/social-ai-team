@@ -161,8 +161,41 @@ Some skills use MCP tools for enhanced functionality. Skills work in **baseline 
 | **Firecrawl** | `/content-calendar`, `/caption-writer`, `/social-performance-review`, `/linkedin-writer`, `/x-writer` | Competitor content research (optional) |
 | **SerpApi** | `/content-calendar`, `/caption-writer` | Trend research (optional) |
 | **Tasty Content** | `/x-writer` | X/Twitter trend research (optional) |
+| **GoHighLevel** | none directly — available to Claude Code | CRM lookups: contacts, conversations, calendars, opportunities (optional) |
 
 Playwright and Nano Banana are the two you need for the core workflow. Blotato is optional — all content creation skills work without it. You only need Blotato if you want to schedule posts directly from Claude Code. Firecrawl, SerpApi, and Tasty Content are optional enhancements.
+
+### Project-scoped MCP config (`.mcp.json`)
+
+This repo ships a `.mcp.json` at the root. Claude Code picks it up automatically when you open the repo, and it configures one server:
+
+- **`prod-ghl-mcp`** — the GoHighLevel / LeadConnector hosted MCP at `https://services.leadconnectorhq.com/mcp/`.
+
+Credentials are **not** committed. `.mcp.json` references two environment variables that Claude Code expands at load time:
+
+```json
+"headers": {
+  "Authorization": "Bearer ${GHL_PIT_TOKEN}",
+  "locationId": "${GHL_LOCATION_ID}"
+}
+```
+
+To connect it:
+
+```bash
+cp .env.example .env
+# edit .env and fill in GHL_PIT_TOKEN and GHL_LOCATION_ID
+```
+
+Then export them into the shell you launch Claude Code from (`.env` is gitignored):
+
+```bash
+set -a && source .env && set +a
+```
+
+Verify with `/mcp` inside Claude Code — `prod-ghl-mcp` should show as connected. If the variables are unset the server fails to authenticate; every skill in this repo still works without it.
+
+Never paste a real `pit-...` token into `.mcp.json`, a commit, or a chat message. If one has been exposed, revoke it in GoHighLevel under **Settings → Private Integrations** and issue a new one.
 
 ### Stop-Motion Reels (optional)
 The `/social-creative-designer` Stop-Motion mode exports frames as an MP4 via Python. Requires:

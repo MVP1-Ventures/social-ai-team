@@ -154,6 +154,39 @@ Nano Banana is a custom MCP. Find the installation instructions at the link shar
 
 ---
 
+### MCP 5: GoHighLevel — CRM Access (Optional)
+
+**Used by:** none of the skills directly — it's available to Claude Code whenever you're working in this repo
+
+**What it does:** Connects Claude Code to a GoHighLevel (LeadConnector) sub-account so you can look up contacts, conversations, calendars, and opportunities while working on content. Useful if the client's leads and bookings live in GoHighLevel and you want that context while planning a calendar or reviewing performance.
+
+**How to install:**
+
+This one is already configured for you. The repo ships a `.mcp.json` file at the root that Claude Code reads automatically when you open the repo folder. You just need to supply your own credentials.
+
+1. In GoHighLevel, go to **Settings → Private Integrations → Create new integration**. Give it the scopes you need (contacts, conversations, calendars, opportunities) and copy the token — it starts with `pit-`.
+2. Grab your **location ID** (the sub-account ID). It's in **Settings → Business Profile**, or in your dashboard URL after `/v2/location/`.
+3. In the repo folder, copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+4. Open `.env` in a text editor and paste in your two values:
+   ```
+   GHL_PIT_TOKEN=pit-your-actual-token
+   GHL_LOCATION_ID=your-actual-location-id
+   ```
+5. Load them into the terminal you start Claude Code from:
+   ```bash
+   set -a && source .env && set +a
+   ```
+6. Open Claude Code in this folder and type `/mcp`. You should see **prod-ghl-mcp** connected.
+
+> **Keep the token secret.** `.env` is gitignored so it never gets committed. Don't paste the `pit-...` token into `.mcp.json`, into a commit, or into a chat window. If it ever leaks, revoke it in **Settings → Private Integrations** and create a new one — a Private Integration Token gives full API access to that sub-account.
+
+> **This is optional.** Every skill in this repo works without it.
+
+---
+
 ### Summary: What to install first
 
 | Priority | MCP | Why |
@@ -162,6 +195,7 @@ Nano Banana is a custom MCP. Find the installation instructions at the link shar
 | Install first | **Nano Banana** | Required for any visual creation |
 | Install if publishing | **Blotato** | Only needed for direct scheduling |
 | Install later | **Firecrawl** | Makes research better — not essential on day one |
+| Install if you use GoHighLevel | **GoHighLevel** | CRM context while planning and reviewing content |
 
 ---
 
@@ -247,7 +281,10 @@ Run `/social-media-manager` again. It reads `context/workflow-status.md` and pic
 `/caption-writer` writes Instagram and Facebook captions. `/linkedin-writer`, `/threads-writer`, and `/x-writer` write natively for those platforms — different voice, different format, different rules. Don't use `/caption-writer` for LinkedIn; the output won't perform as well.
 
 **Do I need all the MCPs?**
-No. Start with Playwright and Nano Banana. Add Blotato when you want to schedule directly from Claude Code. Firecrawl is an optional upgrade.
+No. Start with Playwright and Nano Banana. Add Blotato when you want to schedule directly from Claude Code. Firecrawl and GoHighLevel are optional upgrades.
+
+**Claude Code asks me to approve `.mcp.json` — is that normal?**
+Yes. Project-scoped MCP servers need your approval the first time you open the repo. Approve it if you set up the GoHighLevel credentials in Part 4; decline it if you don't use GoHighLevel — nothing else breaks.
 
 **Why is my usage running out?**
 The skills are thorough — each session uses a lot of context. Claude Max ($100/mo) gives significantly higher limits and is recommended if you're using this for real client work.
